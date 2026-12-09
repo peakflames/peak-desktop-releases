@@ -51,10 +51,6 @@ Download the `.exe` (Windows) or `.dmg` (macOS) from
 - **macOS (Apple silicon):** open the `.dmg`, drag Peak Desktop to Applications and open it. When macOS refuses, go to
   System Settings > **Privacy & Security** and select **Open Anyway**.
 
-## The macOS file is not verified
-
-Peak Desktop is proven on Windows 11. The macOS file is built but nobody has checked that it works.
-
 ## Updating
 
 There are no automatic updates. Install a newer release over the one you have (the terminal commands above do this);
