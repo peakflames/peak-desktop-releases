@@ -1,20 +1,53 @@
 # Peak Desktop releases
 
-Peak Desktop is a small desktop app that shows where a
-peak-workflow project stands (its epics, their status and when each was done) and what
-a peak-workflow autopilot run is doing (its queue, current step, spend and what is waiting for you). It also has a
-terminal in the project's folder, in tabs and split panes, where you run your own shell and any coding agent.
+Peak Desktop is a small desktop app that shows where a peak-workflow project stands (its epics, their status and when
+each was done) and what a peak-workflow autopilot run is doing (its queue, current step, spend and what is waiting for
+you). It also has a terminal in the project's folder, in tabs and split panes, where you run your own shell and any
+coding agent.
 
-This repository holds the releases only. Download the latest from
+This repository holds the releases only. The latest is on
 [Releases](https://github.com/peakflames/peak-desktop-releases/releases/latest).
 
-## Opening Peak Desktop
+## Screenshots
 
-Peak Desktop is not signed, so Windows and macOS warn the first time you open it.
+**Overview**: every epic on a timeline, by phase, with what autopilot is doing now.
+
+![The Overview screen: the epics of a sample project on a timeline, by phase](screenshots/overview.png)
+
+**Board**: one card per epic, by status, with the outcome of the current autopilot run.
+
+![The Board screen: one card per epic in five status columns](screenshots/board.png)
+
+**Terminal**: your own shell in the project's folder, here running Claude Code's `/peak-workflow:status`.
+
+![The Terminal screen running Claude Code, showing a project status report](screenshots/terminal.png)
+
+## Install from a terminal (recommended)
+
+Peak Desktop is not signed yet, so a file downloaded with a browser makes Windows SmartScreen or macOS Gatekeeper warn
+you. A file downloaded from a terminal is not marked as coming from the internet, so neither warning appears. Each
+command below downloads the latest release and installs it; run it again later to update. Nothing else is needed: no
+account, no extra tools.
+
+**Windows 11** (PowerShell): downloads the installer and runs it. No administrator rights are needed.
+
+```powershell
+$ProgressPreference='SilentlyContinue'; $a=(irm https://api.github.com/repos/peakflames/peak-desktop-releases/releases/latest).assets | ? name -like '*.exe'; $f="$env:TEMP\$($a.name)"; iwr $a.browser_download_url -OutFile $f; & $f
+```
+
+**macOS** (Apple silicon, Terminal): copies `Peak Desktop.app` into `/Applications` and opens it.
+
+```bash
+u=$(curl -fsSL https://api.github.com/repos/peakflames/peak-desktop-releases/releases/latest | grep -o 'https://[^"]*\.dmg' | head -1) && d=$(mktemp -d) && curl -fL --progress-bar -o "$d/PeakDesktop.dmg" "$u" && m=$(hdiutil attach -nobrowse "$d/PeakDesktop.dmg" | awk -F'\t' '/\/Volumes\//{print $NF}') && rm -rf "/Applications/Peak Desktop.app" && ditto "$m/Peak Desktop.app" "/Applications/Peak Desktop.app" && hdiutil detach "$m" && open "/Applications/Peak Desktop.app"
+```
+
+## Install from a browser
+
+Download the `.exe` (Windows) or `.dmg` (macOS) from
+[the latest release](https://github.com/peakflames/peak-desktop-releases/releases/latest), then:
 
 - **Windows 11:** run `Peak-Desktop-Setup-<version>.exe`. If Windows shows "Windows protected your PC", select
-  **More info**, then **Run anyway**. No administrator rights are needed. Installing over an older version updates it
-  and keeps its settings.
+  **More info**, then **Run anyway**.
 - **macOS (Apple silicon):** open the `.dmg`, drag Peak Desktop to Applications and open it. When macOS refuses, go to
   System Settings > **Privacy & Security** and select **Open Anyway**.
 
@@ -24,7 +57,8 @@ Peak Desktop is proven on Windows 11. The macOS file is built but nobody has che
 
 ## Updating
 
-There are no automatic updates. Install a newer release over the one you have; your settings are kept.
+There are no automatic updates. Install a newer release over the one you have (the terminal commands above do this);
+your settings are kept.
 
 ## Problems and questions
 
