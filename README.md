@@ -41,7 +41,7 @@ This repository holds the releases only. The latest is on
 ## Install from a terminal (recommended)
 
 Peak Desktop is not signed yet, so a file downloaded with a browser makes Windows SmartScreen or macOS Gatekeeper warn
-you. A file downloaded from a terminal is not marked as coming from the internet, so neither warning appears. Each
+you (Linux does not). A file downloaded from a terminal is not marked as coming from the internet, so neither warning appears. Each
 command below downloads the latest release and installs it; run it again later to update. Nothing else is needed: no
 account, no extra tools.
 
@@ -51,21 +51,31 @@ account, no extra tools.
 $ProgressPreference='SilentlyContinue'; $a=(irm https://api.github.com/repos/peakflames/peak-desktop-releases/releases/latest).assets | ? name -like '*.exe'; $f="$env:TEMP\$($a.name)"; iwr $a.browser_download_url -OutFile $f; & $f
 ```
 
-**macOS** (Apple silicon, Terminal): copies `Peak Desktop.app` into `/Applications` and opens it.
+**macOS** (Apple silicon, Terminal): copies `peak-desktop.app` into `/Applications`, removes an older
+`Peak Desktop.app` if there is one, and opens it.
 
 ```bash
-u=$(curl -fsSL https://api.github.com/repos/peakflames/peak-desktop-releases/releases/latest | grep -o 'https://[^"]*\.dmg' | head -1) && d=$(mktemp -d) && curl -fL --progress-bar -o "$d/PeakDesktop.dmg" "$u" && m=$(hdiutil attach -nobrowse "$d/PeakDesktop.dmg" | awk -F'\t' '/\/Volumes\//{print $NF}') && rm -rf "/Applications/Peak Desktop.app" && ditto "$m/Peak Desktop.app" "/Applications/Peak Desktop.app" && hdiutil detach "$m" && open "/Applications/Peak Desktop.app"
+u=$(curl -fsSL https://api.github.com/repos/peakflames/peak-desktop-releases/releases/latest | grep -o 'https://[^"]*\.dmg' | head -1) && d=$(mktemp -d) && curl -fL --progress-bar -o "$d/PeakDesktop.dmg" "$u" && m=$(hdiutil attach -nobrowse "$d/PeakDesktop.dmg" | awk -F'\t' '/\/Volumes\//{print $NF}') && ditto "$m/peak-desktop.app" "$d/peak-desktop.app" && hdiutil detach "$m" && rm -rf "/Applications/Peak Desktop.app" "/Applications/peak-desktop.app" && ditto "$d/peak-desktop.app" "/Applications/peak-desktop.app" && rm -rf "$d" && open "/Applications/peak-desktop.app"
+```
+
+**Linux** (Debian family, x86-64: Ubuntu 24.04 or later, Mint 22 or later, Debian 13): downloads the `.deb` and
+installs it with `apt`, which asks for your password. Then open Peak Desktop from the app menu.
+
+```bash
+u=$(curl -fsSL https://api.github.com/repos/peakflames/peak-desktop-releases/releases/latest | grep -o 'https://[^"]*_amd64\.deb' | head -1) && d=$(mktemp -d) && curl -fL --progress-bar -o "$d/peak-desktop.deb" "$u" && sudo apt install -y "$d/peak-desktop.deb"
 ```
 
 ## Install from a browser
 
-Download the `.exe` (Windows) or `.dmg` (macOS) from
+Download the `.exe` (Windows), `.dmg` (macOS) or `.deb` (Linux) from
 [the latest release](https://github.com/peakflames/peak-desktop-releases/releases/latest), then:
 
 - **Windows 11:** run `Peak-Desktop-Setup-<version>.exe`. If Windows shows "Windows protected your PC", select
   **More info**, then **Run anyway**.
 - **macOS (Apple silicon):** open the `.dmg`, drag Peak Desktop to Applications and open it. When macOS refuses, go to
   System Settings > **Privacy & Security** and select **Open Anyway**.
+- **Linux:** in the download's folder run `sudo apt install ./peak-desktop_<version>_amd64.deb`, then open Peak Desktop
+  from the app menu. Linux does not warn.
 
 ## Updating
 
