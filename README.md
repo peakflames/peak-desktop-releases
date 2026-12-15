@@ -22,6 +22,22 @@ This repository holds the releases only. The latest is on
 
 ![The Terminal screen running Claude Code, showing a project status report](screenshots/terminal.png)
 
+**Features**: every requirement with its state, the epic that built it and the tests that name it.
+
+![The Features page: one feature read as a document, each requirement with its state, epic and tests](screenshots/0.14.0/features.png)
+
+**Product vision**: the vision as a page, each section with a count of the requirements that trace to it.
+
+![The Product vision page: each section with a count of the requirements that trace to it](screenshots/0.14.0/pv.png)
+
+**Concept of operations**: each scenario step with its count; a step no requirement covers is marked.
+
+![The Concept of operations page: each step with its count, and one marked Not covered](screenshots/0.14.0/conops.png)
+
+**Tracing**: a graph from a section, step, requirement or test file, down to the tests that check it.
+
+![The Tracing graph from a vision section: its requirements, folded under their feature, and the tests that name them](screenshots/0.14.0/tracing.png)
+
 ## Install from a terminal (recommended)
 
 Peak Desktop is not signed yet, so a file downloaded with a browser makes Windows SmartScreen or macOS Gatekeeper warn
