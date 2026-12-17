@@ -38,6 +38,10 @@ This repository holds the releases only. The latest is on
 
 ![The Tracing graph from a vision section: its requirements, folded under their feature, and the tests that name them](screenshots/0.14.0/tracing.png)
 
+**Git graph**: your commits with their branches, tags and uncommitted changes, and what a sync would pull and push.
+
+![The Git graph: a project's commits with their branches, a tag, a merge, and rows for uncommitted, outgoing and incoming changes](screenshots/0.15.0/git-graph.png)
+
 ## Install from a terminal (recommended)
 
 Peak Desktop is not signed yet, so a file downloaded with a browser makes Windows SmartScreen or macOS Gatekeeper warn
