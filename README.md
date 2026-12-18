@@ -1,5 +1,11 @@
 # Peak Desktop releases
 
+[![Latest release](https://img.shields.io/github/v/release/peakflames/peak-desktop-releases)](https://github.com/peakflames/peak-desktop-releases/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/peakflames/peak-desktop-releases/total)](https://github.com/peakflames/peak-desktop-releases/releases)
+![Platforms](https://img.shields.io/badge/platforms-Windows%2011%20%7C%20macOS%20(Apple%20silicon)%20%7C%20Linux%20(Debian)-blue)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/rXzph4Y5B)
+[![Discussions](https://img.shields.io/github/discussions/peakflames/peak-desktop-releases)](https://github.com/peakflames/peak-desktop-releases/discussions)
+
 Peak Desktop is a small desktop app that shows where a peak-workflow project stands (its epics, their status and when
 each was done) and what a peak-workflow autopilot run is doing (its queue, current step, spend and what is waiting for
 you). It also has a terminal in the project's folder, in tabs and split panes, where you run your own shell and any
@@ -88,5 +94,7 @@ your settings are kept.
 
 ## Problems and questions
 
-Open an issue in this repository's [Issues](https://github.com/peakflames/peak-desktop-releases/issues), with the
-version (shown in the app's status bar and in Settings ▸ About) and your system.
+Ask a question or chat on [Discord](https://discord.gg/rXzph4Y5B).
+
+To report a problem, open an issue in this repository's [Issues](https://github.com/peakflames/peak-desktop-releases/issues), with the
+version (shown in Settings ▸ About) and your system.
